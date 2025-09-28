@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hunger Games Map</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <style>
+    #map { height: 100vh; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    // === Création de la carte centrée (ici exemple sur Lyon) ===
+    var map = L.map('map').setView([45.520242,6.262140], 16);
+
+    // === Fond satellite (gratuit via ESRI) ===
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19,
+      attribution: 'Tiles © Esri'
+    }).addTo(map);
+
+    // === Zone de jeu (polygone rouge) ===
+    var zone = L.polygon([
+      [45.520925,6.261511],
+      [45.521096,6.262711],
+      [45.517976,6.263009],
+      [45.517987,6.261001]
+    ], {color: 'red'}).addTo(map).bindPopup("Zone de jeu principale");
+
+    // === Loots ===
+    // Icônes personnalisées
+var waterIcon = L.icon({
+    iconUrl: 'https://cdn-icons-png.flaticon.com/128/4497/4497450.png' ,
+    iconSize: [20, 20],
+    iconAnchor: [16, 32],
+    popupAnchor: [0, -32]
+});
+    
+var medicIcon = L.icon({
+    iconUrl: 'https://cdn-icons-png.flaticon.com/128/11577/11577532.png' ,
+    iconSize: [20, 20],
+    iconAnchor: [16, 32],
+    popupAnchor: [0, -32]    
+});
+
+// Loots avec icônes différentes
+var loot1 = L.marker([45.520671,6.262126], {icon: waterIcon}).addTo(map);
+loot1.bindPopup("<b> eau potable");
+
+var loot2 = L.marker([45.520510,6.261915], {icon: medicIcon}).addTo(map);
+loot2.bindPopup("<b> kit de reanimation");
+
+  </script>
+</body>
+</html>
